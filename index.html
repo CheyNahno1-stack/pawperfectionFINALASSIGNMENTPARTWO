@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawPerfect AI Dog Training</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      background: url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(60,90,136,0.24), rgba(255,255,255,0.19) 80%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .navbar {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 22px;
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      margin: 28px auto 0 auto;
+      padding: 15px 36px;
+      box-shadow: 0 10px 36px rgba(60,80,120,0.13);
+      width: max-content;
+      font-size: 1.1em;
+      position: relative;
+      z-index: 2;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.3em;
+      padding-right: 24px;
+      color: #23271C;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span {
+      font-size: 1.1em;
+      color: #f88379;
+    }
+    .nav-link {
+      background: rgba(255,255,255,0.15);
+      border-radius: 1.15em;
+      text-decoration: none;
+      padding: 6px 18px;
+      color: #263c6a;
+      transition: background 0.17s;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-link:hover, .nav-link.selected {
+      background: linear-gradient(93deg, #f88379 13%, #fff0 98%);
+      color: #ffffff;
+    }
+    .hero-card {
+      margin: 48px auto 0 auto;
+      max-width: 540px;
+      padding: 54px 38px 42px 38px;
+      background: rgba(255,255,255,0.17);
+      border-radius: 2.2rem;
+      backdrop-filter: blur(19px);
+      box-shadow: 0 14px 54px rgba(60,80,120,0.17);
+      border: 1.5px solid rgba(255,255,255,0.24);
+      position: relative;
+      z-index: 1;
+    }
+    .hero-title {
+      font-size: 2.7em;
+      font-weight: 800;
+      color: #23271C;
+      line-height: 1.15em;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      font-size: 1.16em;
+      color: #23271c;
+      margin-bottom: 24px;
+      line-height: 1.3em;
+    }
+    .cta-btn {
+      padding: 13px 36px;
+      background: linear-gradient(93deg, #f88379, #ffe4e1);
+      border-radius: 1.2em;
+      border: none;
+      color: #23271C;
+      font-size: 1.1em;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 5px 24px rgba(248,131,121,0.18);
+      transition: background 0.18s;
+    }
+    .cta-btn:hover { background: linear-gradient(93deg, #23271C, #f88379); color: #fff; }
+    .stats-container {
+      position: absolute;
+      top: 60px;
+      right: -340px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      z-index: 2;
+    }
+    .stat-card {
+      width: 210px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 1.3rem;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 10px 32px rgba(60,80,120,0.17);
+      border: 1.2px solid rgba(255,255,255,0.17);
+      color: #304ffe;
+      padding: 28px 18px 17px 24px;
+      font-size: 1.43em;
+      font-weight: 700;
+      position: relative;
+      animation: floatin 3s infinite alternate ease-in-out;
+      margin-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .stat-card span {
+      display: block;
+      font-size: 0.67em;
+      color: #232957;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    .stat-card2 { animation-delay: 0.9s; }
+    .stat-card3 { animation-delay: 1.6s; }
+    @keyframes floatin {
+      to { transform: translateY(14px) scale(1.043); }
+    }
+    /* User Dog Info Form Card */
+    .dog-info-card {
+      margin: 58px auto 0 auto;
+      padding: 38px 30px 25px 30px;
+      max-width: 490px;
+      background: rgba(255,255,255,0.19);
+      border-radius: 1.5rem;
+      border: 1.2px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 38px rgba(60,80,120,0.09);
+      backdrop-filter: blur(14px);
+      z-index: 1;
+      text-align: left;
+    }
+    .dog-info-card .form-title {
+      font-size: 1.28em;
+      font-weight: 700;
+      color: #304ffe;
+      margin-bottom: 15px;
+    }
+    .dog-form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .dog-form-group {
+      flex: 1;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 0.98em;
+      color: #23271C;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input[type="text"], input[type="number"] {
+      padding: 0.6em 1em;
+      font-size: 1.07em;
+      border-radius: 0.87em;
+      border: 1.2px solid rgba(30,136,229,0.10);
+      background: rgba(255,255,255,0.70);
+      box-shadow: 0 2px 8px rgba(99,157,253,0.07);
+      margin-bottom: 4px;
+      transition: border 0.2s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #42a5f5;
+    }
+    .dog-info-card .dog-form-group:last-child { min-width: 100%; }
+    /* AI Card */
+    .ai-card {
+      position: relative;
+      margin: 38px auto 0 auto;
+      padding: 42px 36px 30px 36px;
+      max-width: 480px;
+      background: rgba(255,255,255,0.19);
+      border-radius: 1.6rem;
+      border: 1.3px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 38px rgba(60,80,120,0.09);
+      backdrop-filter: blur(14px);
+      z-index: 1;
+      text-align: center;
+    }
+    .ai-card .card-title {
+      font-size: 1.38em;
+      font-weight: 700;
+      color: #304ffe;
+      margin-bottom: 17px;
+      letter-spacing: 0.02em;
+    }
+    .ai-btn {
+      padding: 0.6em 1.55em;
+      background: linear-gradient(92deg, #42a5f5 0%, #1e88e5 100%);
+      border-radius: 0.87em;
+      border: none;
+      color: #fff;
+      font-size: 1.07em;
+      font-weight: 630;
+      cursor: pointer;
+      box-shadow: 0 2px 12px 0 rgba(30,136,229,0.07);
+      transition: background 0.19s;
+      margin-top: 8px;
+    }
+    .ai-btn:hover { background: linear-gradient(92deg, #1e88e5 0%, #42a5f5 100%); }
+    .ai-result {
+      margin-top: 19px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 1.05rem;
+      border: 1px solid rgba(255,255,255,0.17);
+      padding: 15px 13px;
+      font-size: 1.09em;
+      color: #232957;
+      box-shadow: 0 2px 18px rgba(99,157,253,0.08);
+      min-height: 69px;
+      width: 100%;
+      line-height: 1.33;
+      text-align: left;
+    }
+    .footer-player {
+      position: fixed;
+      bottom: 34px;
+      right: 34px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 1.1rem;
+      box-shadow: 0 6px 32px rgba(60,80,120,0.13);
+      border: 1px solid rgba(255,255,255,0.19);
+      padding: 11px 26px 11px 17px;
+      display: flex;
+      align-items: center;
+      z-index: 50;
+      font-size: 1.07em;
+      backdrop-filter: blur(8px);
+    }
+    .footer-player span {
+      color: #304ffe;
+      margin-left: 18px;
+      font-size: 0.93em;
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .stats-container { position: static; flex-direction: row; gap: 18px; margin: 36px auto auto auto; justify-content: center; width: 100%; max-width: 650px;}
+      .stat-card { width: 130px; font-size: 1em; }
+      .hero-card { padding: 28px 12px; max-width: 98vw; }
+      .dog-info-card { padding: 22px 7px 12px 7px; max-width: 98vw; }
+      .ai-card { padding: 28px 10px; max-width: 98vw; }
+    }
+    @media (max-width: 700px) {
+      .navbar { max-width: 97vw; padding: 11px 4vw; font-size: 0.91em; }
+      .logo { font-size:1em; }
+      .footer-player { right: 6vw; bottom: 11px; padding: 8px 6vw 8px 2vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-overlay"></div>
+  <nav class="navbar">
+    <div class="logo"><span>🐕</span> PawPerfect Training</div>
+    <a class="nav-link selected" href="#">Home</a>
+    <a class="nav-link" href="#">Services</a>
+    <a class="nav-link" href="#">About</a>
+    <a class="nav-link" href="#">Reviews</a>
+    <a class="nav-link" href="#">Contact</a>
+    <a class="nav-link" href="#">Book Now</a>
+  </nav>
+  <div class="stats-container">
+    <div class="stat-card">
+      500+ 
+      <span>Dogs Successfully Trained<br>in Last 5 Years</span>
+    </div>
+    <div class="stat-card stat-card2">
+      12+ 
+      <span>We have 12 years<br>of experience</span>
+    </div>
+    <div class="stat-card stat-card3">
+      98% 
+      <span>Success Rate<br>with All Breeds</span>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-title">The Perfect Dog Training Experience</div>
+    <div class="hero-desc">
+      We build lasting bonds between you and your furry companion through professional, compassionate training methods that work.
+    </div>
+    <button class="cta-btn">Start Training Today</button>
+  </div>
+  <!-- User Dog Info Section -->
+  <div class="dog-info-card">
+    <div class="form-title">Tell Us About Your Dog</div>
+    <form id="dogInfoForm">
+      <div class="dog-form-row">
+        <div class="dog-form-group">
+          <label for="dogName">Dog's Name</label>
+          <input type="text" id="dogName" name="dogName" placeholder="e.g. Max" required>
+        </div>
+        <div class="dog-form-group">
+          <label for="dogBreed">Breed</label>
+          <input type="text" id="dogBreed" name="dogBreed" placeholder="e.g. Golden Retriever" required>
+        </div>
+      </div>
+      <div class="dog-form-row">
+        <div class="dog-form-group">
+          <label for="dogAge">Age</label>
+          <input type="number" id="dogAge" name="dogAge" min="0" max="30" placeholder="e.g. 3" required>
+        </div>
+        <div class="dog-form-group">
+          <label for="dogGoal">Primary Training Goal</label>
+          <input type="text" id="dogGoal" name="dogGoal" placeholder="e.g. leash pulling, barking, etc." required>
+        </div>
+      </div>
+      <button type="submit" class="ai-btn">Submit Info</button>
+    </form>
+    <div id="dogInfoSummary" style="margin-top:15px;color:#304ffe;font-weight:530;"></div>
+  </div>
+  <!-- AI Card -->
+  <div class="ai-card">
+    <div class="card-title">AI Dog Training Plan</div>
+    <form id="aiDogForm" autocomplete="off">
+      <div class="dog-form-group">
+        <label for="aiDogGoal">Describe your dog's primary training goal or issue:</label>
+        <input type="text" id="aiDogGoal" name="aiDogGoal" placeholder="e.g. potty training, separation anxiety..." />
+      </div>
+      <button type="submit" class="ai-btn">Get AI Plan</button>
+    </form>
+    <div id="aiResult" class="ai-result">
+      Enter your dog's training goal and receive a custom AI-powered plan in seconds!
+    </div>
+  </div>
+  <div class="footer-player">
+    <audio controls style="height:2.1em;"><source src="dogsong.mp3" type="audio/mpeg"></audio>
+    <span>🎵 Calming Sounds</span>
+  </div>
+  
+  <script>
+    // Simulate AI dog training plans
+    const plans = {
+      "potty training":
+        `1. Set a consistent schedule for taking your dog outside.<br>
+         2. Reward with treats when your dog potties outside.<br>
+         3. Supervise indoors and confine when not watching.<br>
+         4. Clean accidents with enzyme remover.<br>
+         5. Stay patient! Progress in 1-2 weeks.`,
+      "separation anxiety": 
+        `1. Practice short departures, gradually increasing time away.<br>
+         2. Give a safe chew, toy, or treat before leaving.<br>
+         3. Avoid emotional greetings/departures.<br>
+         4. Leave radio/TV on for background noise.<br>
+         5. Consult a vet or trainer if anxiety persists.`,
+      "puppy biting": 
+        `1. Redirect puppy to a chew toy whenever biting occurs.<br>
+         2. Use firm "no bite" commands.<br>
+         3. Stop play when biting persists.<br>
+         4. Reward gentle behavior with treats.<br>
+         5. Be consistent; biting declines by 6 months.`,
+      "leash pulling": 
+        `1. Use a front-clip harness for control.<br>
+         2. Stop walking when pulling starts; resume only when leash is loose.<br>
+         3. Reward walking at your side with treats.<br>
+         4. Practice daily in low-distraction places.<br>
+         5. Increase distractions slowly as skills improve.`,
+      "barking":
+        `1. Identify cause (fear, attention, boredom, etc.).<br>
+         2. Reduce triggers (shut windows, background noise).<br>
+         3. Teach "quiet" command using treats.<br>
+         4. Reward calm, quiet behavior.<br>
+         5. Practice impulse control games.`,
+      "aggression":
+        `1. Avoid known triggers during training.<br>
+         2. Teach "look at me" or "leave it" for redirection.<br>
+         3. Use positive reinforcement for calm behaviors.<br>
+         4. Consult a certified trainer for severe cases.<br>
+         5. Safety first for people and other pets.`,
+      "jumping":
+        `1. Ignore jumping; turn away.<br>
+         2. Teach "sit" or "off" and reward.<br>
+         3. Ask guests to do the same.<br>
+         4. Practice calm greetings.<br>
+         5. Be consistent; improvement seen in 1-2 weeks.`
+    };
+
+    // Show summary of dog info when user submits
+    document.getElementById('dogInfoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('dogName').value.trim();
+      const breed = document.getElementById('dogBreed').value.trim();
+      const age = document.getElementById('dogAge').value.trim();
+      const goal = document.getElementById('dogGoal').value.trim();
+      let out = "";
+      if (name && breed && age && goal) {
+        out = `You entered: <b>${name}</b>, a <b>${age}-year-old ${breed}</b>.<br>
+        <b>Primary training goal:</b> ${goal}.`;
+      } else {
+        out = "Please fill out all fields.";
+      }
+      document.getElementById('dogInfoSummary').innerHTML = out;
+    });
+
+    document.getElementById('aiDogForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = document.getElementById('aiDogGoal').value.toLowerCase().trim();
+      const resultDiv = document.getElementById('aiResult');
+      if (!val) {
+        resultDiv.innerHTML = "Please enter a dog training goal or issue.";
+        return;
+      }
+      let found = null;
+      Object.keys(plans).forEach(key => {
+        if (val.includes(key)) found = plans[key];
+      });
+      resultDiv.innerHTML = found ? 
+        `<strong>Your AI Dog Training Plan:</strong><br>${found}` :
+        `<strong>AI Suggestion:</strong><br>
+        1. Set specific, timed training sessions daily.<br>
+        2. Use positive reinforcement (treats, toys, praise).<br>
+        3. Break training goals into small steps.<br>
+        4. Track progress and adjust as needed.<br>
+        5. Consult a certified trainer if stuck.`;
+    });
+  </script>
+</body>
+</html>
